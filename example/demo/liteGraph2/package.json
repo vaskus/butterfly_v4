@@ -1,0 +1,13 @@
+{
+  "name": "lite_graph_2",
+  "cn_name": "网格背景模板 2",
+  "description": "LiteGraph copy – grid layout and custom anchors (experimental)",
+  "cn_description": "网格背景模板 2、自定义锚点（实验）",
+  "dependencies": {
+    "butterfly-dag": "*",
+    "react": "^16.0.0",
+    "react-dom": "^16.0.0",
+    "jquery": "*",
+    "lodash": "*"
+  }
+}

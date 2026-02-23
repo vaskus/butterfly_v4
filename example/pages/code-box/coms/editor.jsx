@@ -217,8 +217,8 @@ const Editor = (props) => {
 Editor.propTypes = {
   onPlayCode: PropTypes.func,
   onExportCode: PropTypes.func,
-  codes: PropTypes.object,
-  onCodeChange: PropTypes.object,
+  codes: PropTypes.array,
+  onCodeChange: PropTypes.func,
   demo: PropTypes.string,
   onFold: PropTypes.func
 };

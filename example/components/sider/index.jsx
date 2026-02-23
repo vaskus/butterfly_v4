@@ -108,7 +108,7 @@ const Sider = (props) => {
 };
 
 Sider.propTypes = {
-  type: PropTypes.oneOfType(['small', 'middle']),
+  type: PropTypes.oneOf(['small', 'middle']),
   match: PropTypes.shape({
     params: PropTypes.shape({
       demo: PropTypes.string

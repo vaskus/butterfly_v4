@@ -111,6 +111,26 @@ module.exports = {
         }
       },
       {
+        test: /\.js$/,
+        include: [
+          path.resolve(__dirname, 'node_modules/ml-matrix'),
+          path.resolve(__dirname, '../node_modules/ml-matrix')
+        ],
+        use: {
+          loader: 'babel-loader',
+          options: {
+            presets: [
+              ['@babel/preset-env', { modules: 'commonjs' }]
+            ],
+            plugins: [
+              '@babel/plugin-proposal-class-properties',
+              '@babel/plugin-transform-private-methods',
+              '@babel/plugin-transform-logical-assignment-operators'
+            ]
+          }
+        }
+      },
+      {
         test: /\.(woff|woff2|eot|ttf|otf)$/,
         use: {
           loader: 'file-loader',

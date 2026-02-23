@@ -627,6 +627,66 @@ class BaseCanvas extends Canvas {
         edges.forEach((item) => {
           item.redraw();
         });
+      } else if (data.type === 'group:collapse') {
+        const group = data.group;
+        if (group && group.nodes && group.nodes.length > 0) {
+          const nodeIds = new Set(group.nodes.map((n) => n.id));
+          const gLeft = group.left != null ? group.left : $(group.dom).position().left;
+          const gTop = group.top != null ? group.top : $(group.dom).position().top;
+          const gWidth = group.getWidth ? group.getWidth() : $(group.dom).width();
+          const collapsedHeight = 32;
+          const anchorCenterX = gLeft + gWidth / 2;
+          const anchorCenterY = gTop + collapsedHeight;
+
+          const edgesToHide = this.edges.filter(
+            (edge) =>
+              nodeIds.has(edge.sourceNode.id) && nodeIds.has(edge.targetNode.id)
+          );
+          group._hiddenEdges = edgesToHide;
+          edgesToHide.forEach((edge) => {
+            $(edge.dom).css('visibility', 'hidden');
+          });
+
+          const edgesToRedirect = this.edges.filter(
+            (edge) => {
+              const srcIn = nodeIds.has(edge.sourceNode.id);
+              const tgtIn = nodeIds.has(edge.targetNode.id);
+              return (srcIn && !tgtIn) || (!srcIn && tgtIn);
+            }
+          );
+          edgesToRedirect.forEach((edge) => {
+            const setAnchor = (ep) => {
+              const w = ep._width != null ? ep._width : 0;
+              const h = ep._height != null ? ep._height : 0;
+              ep._left = ep._posLeft = anchorCenterX - w / 2;
+              ep._top = ep._posTop = anchorCenterY - h / 2;
+            };
+            if (nodeIds.has(edge.sourceNode.id)) {
+              setAnchor(edge.sourceEndpoint);
+            }
+            if (nodeIds.has(edge.targetNode.id)) {
+              setAnchor(edge.targetEndpoint);
+            }
+            edge.redraw();
+          });
+        }
+      } else if (data.type === 'group:expand') {
+        const group = data.group;
+        if (group && group.nodes && group.nodes.length > 0) {
+          if (group._hiddenEdges) {
+            group._hiddenEdges.forEach((edge) => {
+              $(edge.dom).css('visibility', 'visible');
+            });
+            group._hiddenEdges = null;
+          }
+          group.nodes.forEach((node) => {
+            (node.endpoints || []).forEach((ep) => {
+              if (ep.updatePos) {
+                ep.updatePos();
+              }
+            });
+          });
+        }
       }
     });
 
